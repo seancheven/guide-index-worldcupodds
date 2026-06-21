@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界杯赔率 — 快速理解赛前数据</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Noto Sans SC', 'Helvetica Neue', sans-serif;
+            background: #faf7f2;
+            color: #2c2b28;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+        }
+
+        .page {
+            max-width: 860px;
+            margin: 0 auto;
+            background: #fffcf8;
+            border-radius: 28px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+            padding: 2.8rem 2.2rem;
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .page {
+                padding: 1.8rem 1.2rem;
+                border-radius: 20px;
+            }
+        }
+
+        /* hero 区 */
+        .hero {
+            margin-bottom: 2.8rem;
+            border-bottom: 1px solid #e9e1d6;
+            padding-bottom: 2.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #1f1d1a;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #6b6156;
+            max-width: 70%;
+            border-left: 3px solid #d4c5b0;
+            padding-left: 1.2rem;
+            margin-top: 0.3rem;
+        }
+
+        @media (max-width: 560px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero .sub {
+                max-width: 100%;
+                font-size: 1rem;
+            }
+        }
+
+        /* 卡片 / 优势区 */
+        .advantage-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2.4rem 0 2rem;
+        }
+
+        .advantage-item {
+            flex: 1 1 200px;
+            background: #f6f1ea;
+            border-radius: 18px;
+            padding: 1.5rem 1.4rem;
+            transition: background 0.15s;
+        }
+
+        .advantage-item h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #2c2824;
+        }
+
+        .advantage-item p {
+            font-size: 0.94rem;
+            color: #4d473f;
+        }
+
+        /* 说明区 */
+        .explain {
+            background: #f3efe9;
+            padding: 1.8rem 2rem;
+            border-radius: 20px;
+            margin: 2.4rem 0 2rem;
+            border-left: 5px solid #b8a892;
+        }
+
+        .explain p {
+            margin-bottom: 1rem;
+        }
+
+        .explain p:last-child {
+            margin-bottom: 0;
+        }
+
+        .explain strong {
+            font-weight: 500;
+            color: #1f1a14;
+        }
+
+        /* 引用 / 提示框 */
+        .insight-box {
+            background: #eae3d9;
+            border-radius: 16px;
+            padding: 1.6rem 1.8rem;
+            margin: 2rem 0 2.2rem;
+            font-style: normal;
+            position: relative;
+        }
+
+        .insight-box::before {
+            content: "📌";
+            display: inline-block;
+            margin-right: 0.4rem;
+            font-size: 1.2rem;
+        }
+
+        .insight-box p {
+            display: inline;
+            font-size: 0.98rem;
+            color: #2a251f;
+        }
+
+        /* FAQ 摘要 */
+        .faq-summary {
+            margin: 2.4rem 0 1.8rem;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.3rem;
+            font-weight: 470;
+            border-bottom: 1px dashed #d6cdc0;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.3rem;
+        }
+
+        .faq-item .q {
+            font-weight: 520;
+            margin-bottom: 0.2rem;
+            color: #2e2923;
+        }
+
+        .faq-item .a {
+            color: #504a42;
+            font-size: 0.95rem;
+            padding-left: 0.8rem;
+            border-left: 2px solid #d0c4b4;
+            padding-left: 1rem;
+        }
+
+        /* 底部 */
+        .footer-note {
+            margin-top: 3rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #e2d9ce;
+            font-size: 0.9rem;
+            color: #565046;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.8rem;
+        }
+
+        .footer-note a {
+            color: #3b352c;
+            text-decoration: none;
+            border-bottom: 1px solid #c4b6a4;
+            padding-bottom: 1px;
+            transition: border-color 0.2s;
+        }
+
+        .footer-note a:hover {
+            border-bottom-color: #1f1a14;
+        }
+
+        .inline-link a {
+            color: #3b352c;
+            text-decoration: none;
+            border-bottom: 1px solid #c4b6a4;
+            padding-bottom: 1px;
+        }
+
+        .inline-link a:hover {
+            border-bottom-color: #1f1a14;
+        }
+
+        .small-meta {
+            color: #7b7267;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 区 -->
+    <div class="hero">
+        <h1>世界杯赔率 · 从数据开始理解赛前判断</h1>
+        <div class="sub">
+            一个围绕世界杯比赛赔率、赔率变化与对比的独立信息页面。
+        </div>
+    </div>
+
+    <!-- 快速识别用途：简短介绍 -->
+    <p style="margin-bottom: 1.2rem; font-size: 1.02rem;">
+        当你打开一个页面，第一眼就想知道——这里到底能做什么？<br>
+        <span class="inline-link"><a href="https://index-worldcupodds.com">世界杯赔率</a></span> 
+        没有多余的干扰，首页集中呈现各场次的数值、走势以及常见问题整理。页面结构比较直接，适合需要快速浏览赔率分布的访客。
+    </p>
+
+    <!-- 优势区 -->
+    <div class="advantage-grid">
+        <div class="advantage-item">
+            <h3>数值为主</h3>
+            <p>页面重点展示赔率数字及其对比，减少无关描述，信息密度较高。</p>
+        </div>
+        <div class="advantage-item">
+            <h3>常见问题汇总</h3>
+            <p>把初次访问时容易产生的疑问集中放在下方，不用到处查找。</p>
+        </div>
+        <div class="advantage-item">
+            <h3>延续性观察</h3>
+            <p>部分数据保留近期变化轨迹，适合关注赔率动态的人。</p>
+        </div>
+    </div>
+
+    <!-- 说明区：背景与使用场景 -->
+    <div class="explain">
+        <p><strong>为什么会有这样一个页面？</strong> 比赛开始前，赔率是很多人参考的一个维度。不管你是赛前简单了解，还是想对比不同来源的数值差异，一个集中展示赔率的页面能节省不少时间。</p>
+        <p>这个站点的设计思路偏向实用：首页即内容，不需要层层跳转。赔率按赛事条目排列，并包含一些数值高亮或对比提示，帮助你快速定位到关注的那一场。</p>
+        <p>如果你只是想确认某场比赛的赔率大致范围，或者看看最近几次调整的幅度，把这里当作一个起点是合适的。</p>
+    </div>
+
+    <!-- 提示框 / 引用 -->
+    <div class="insight-box">
+        <p>使用提示：页面上的赔率数据会动态更新，但具体时效取决于数据源同步间隔。建议在重要判断前，核对一下页面标注的更新时间。</p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+        <h2>常见问题 · 摘要</h2>
+
+        <div class="faq-item">
+            <div class="q">这里的赔率是实时更新的吗？</div>
+            <div class="a">赔率数据会定期同步，但不是每秒刷新。页面会显示最近一次更新的时间标记，你可以根据它判断数据的时效。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">为什么同一场比赛会出现不同赔率？</div>
+            <div class="a">不同数据源或不同时间点的赔率可能存在差异，页面尽量保留并标注来源，方便你对比参考。</div>
+        </div>
+        <div class="faq-item">
+            <div class="q">我可以只看某个球队的赔率变化吗？</div>
+            <div class="a">目前页面按照比赛场次组织，你可以通过搜索或筛选快速定位到特定球队参与的比赛。</div>
+        </div>
+    </div>
+
+    <!-- 底部链接 -->
+    <div class="footer-note">
+        <span>
+            <a href="https://index-worldcupodds.com">世界杯赔率</a> · 首页
+        </span>
+        <span class="small-meta">
+            © 页面仅做信息展示 · 数据仅供参考
+        </span>
+    </div>
+
+</div>
+</body>
+</html>
